@@ -24,9 +24,9 @@ export function Carrinho() {
       {cart.map((item: ProductsProps) => (
         <section
           key={item.id}
-          className="flex items-center justify-between border-b-2 border-gray-300"
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 border-b-2 border-gray-300"
         >
-          <img src={item.cover} alt={item.title} className="w-28" />
+          <img src={item.cover} alt={item.title} className="w-20 sm:w-28" />
           <strong>
             {item.price.toLocaleString("pt-BR", {
               currency: "BRL",
@@ -50,8 +50,8 @@ export function Carrinho() {
               +
             </button>
           </div>
-          <strong className="float-right">
-            subtotal: R${" "}
+          <strong className="w-full text-right sm:w-auto">
+            subtotal:{" "}
             {item.total.toLocaleString("pt-BR", {
               currency: "BRL",
               style: "currency",
