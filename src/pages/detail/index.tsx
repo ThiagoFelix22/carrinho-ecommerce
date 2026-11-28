@@ -1,27 +1,17 @@
 import { useParams } from "react-router-dom";
-import { useState, useEffect } from "react";
 import type { ProductsProps } from "../home";
 import { BsCartPlus } from "react-icons/bs";
 import { useContext } from "react";
 import { CartContext } from "../../contexts/cartcontext";
-import { api } from "../../services/api";
+import { products } from "../../services/api";
 
 import toast from "react-hot-toast";
 
 export function Detail() {
   const { addItemCart } = useContext(CartContext);
-  const [product, setProduct] = useState<ProductsProps | null>(null);
   const { id } = useParams();
   // buscando detalhes do produto
-
-  useEffect(() => {
-    async function getProducts() {
-      const response = await api.get(`http://localhost:3000/products/${id}`);
-      const data = response.data;
-      setProduct(data);
-    }
-    getProducts();
-  }, [id]);
+  const product = products.find((item) => item.id === Number(id)) ?? null;
 
   function handleAddCart(product: ProductsProps) {
     toast.success("Produto adicionado ao carrinho");

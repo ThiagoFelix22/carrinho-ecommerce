@@ -1,6 +1,6 @@
 import { BsCartPlus } from "react-icons/bs";
-import { useEffect, useState, useContext } from "react";
-import { api } from "../../services/api";
+import { useContext } from "react";
+import { products } from "../../services/api";
 import { CartContext } from "../../contexts/cartcontext";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
@@ -17,15 +17,6 @@ export interface ProductsProps {
 
 export function Home() {
   const { addItemCart } = useContext(CartContext);
-  const [products, setProducts] = useState<ProductsProps[]>([]);
-
-  useEffect(() => {
-    async function getProducts() {
-      const response = await api.get("/products");
-      setProducts(response.data);
-    }
-    getProducts();
-  }, []);
 
   function handleAddCart(product: ProductsProps) {
     toast.success("Produto adicionado ao carrinho");

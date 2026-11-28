@@ -9,7 +9,7 @@ Mini loja virtual com listagem de produtos, página de detalhes e carrinho de co
 
 ## Sobre o projeto
 
-Projeto de estudo que reproduz o fluxo básico de um e-commerce: o usuário vê os produtos, abre a página de detalhes de um item e o adiciona ao carrinho. Os dados vêm de uma API local feita com JSON Server.
+Projeto de estudo que reproduz o fluxo básico de um e-commerce: o usuário vê os produtos, abre a página de detalhes de um item e o adiciona ao carrinho. Os produtos ficam no arquivo `db.json`, lido direto pela aplicação.
 
 ## Funcionalidades
 
@@ -28,9 +28,8 @@ Projeto de estudo que reproduz o fluxo básico de um e-commerce: o usuário vê 
 | Estilo | Tailwind CSS 4, React Icons |
 | Rotas | React Router |
 | Estado | Context API |
-| Requisições | Axios |
 | Notificações | React Hot Toast |
-| API de teste | JSON Server (`db.json`) |
+| Dados | `db.json` |
 | Build | Vite |
 
 ## Como rodar localmente
@@ -45,10 +44,7 @@ cd carrinho-ecommerce
 # instalar dependências
 npm install
 
-# terminal 1: subir a API fake com os produtos (porta 3000)
-npx json-server@0.17.4 --watch db.json --port 3000
-
-# terminal 2: iniciar a aplicação
+# iniciar a aplicação
 npm run dev
 ```
 
@@ -61,7 +57,7 @@ src/
 ├── components/   # header e layout
 ├── contexts/     # estado global do carrinho
 ├── pages/        # home, detalhes e carrinho
-└── services/     # configuração do Axios
+└── services/     # leitura dos produtos do db.json
 ```
 
 ## Autor
